@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        .calculator {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type='text'] {
+            width: 100%;
+            padding: 10px;
+            font-size: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 20%;
+            padding: 10px;
+            font-size: 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .clear {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .operator {
+            background-color: #3498db;
+            color: white;
+        }
+        .equal {
+            background-color: #2ecc71;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="result" disabled>
+        <div>
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="setOperation('+')">+</button>
+        </div>
+        <div>
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="setOperation('-')">-</button>
+        </div>
+        <div>
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="setOperation('*')">*</button>
+        </div>
+        <div>
+            <button class="clear" onclick="clearResult()">C</button>
+            <button onclick="appendNumber('0')">0</button>
+            <button class="equal" onclick="calculate()">=</button>
+            <button class="operator" onclick="setOperation('/')">/</button>
+        </div>
+    </div>
+    <script>
+        let currentInput = '';
+        let operation = '';
+        let firstInput = '';
+
+        function appendNumber(number) {
+            currentInput += number;
+            document.getElementById('result').value = currentInput;
+        }
+
+        function setOperation(op) {
+            if (currentInput === '') return;
+            if (firstInput !== '') {
+                calculate();
+            }
+            operation = op;
+            firstInput = currentInput;
+            currentInput = '';
+        }
+
+        function calculate() {
+            let computation;
+            const firstNum = parseFloat(firstInput);
+            const secondNum = parseFloat(currentInput);
+            if (isNaN(firstNum) || isNaN(secondNum)) return;
+            switch (operation) {
+                case '+':
+                    computation = firstNum + secondNum;
+                    break;
+                case '-':
+                    computation = firstNum - secondNum;
+                    break;
+                case '*':
+                    computation = firstNum * secondNum;
+                    break;
+                case '/':
+                    computation = firstNum / secondNum;
+                    break;
+                default:
+                    return;
+            }
+            currentInput = computation;
+            operation = '';
+            firstInput = '';
+            document.getElementById('result').value = currentInput;
+        }
+
+        function clearResult() {
+            currentInput = '';
+            firstInput = '';
+            operation = '';
+            document.getElementById('result').value = '';
+        }
+    </script>
+</body>
+</html>
